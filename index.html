@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechHomes24 - Society Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f7ff;
+            color: #1f2937;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(29, 78, 216, 0.1);
+            overflow: hidden;
+            min-height: 800px;
+        }
+        
+        /* Left Panel */
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(145deg, #1d4ed8 0%, #3b82f6 100%);
+            color: white;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo-icon {
+            font-size: 32px;
+            margin-right: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .app-info h1 {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+        
+        .app-subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 480px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .feature-card {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .feature-icon {
+            background: rgba(255, 255, 255, 0.15);
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .feature-icon i {
+            font-size: 22px;
+        }
+        
+        .feature-content h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .feature-content p {
+            opacity: 0.85;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+        
+        .copyright {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-top: auto;
+            padding-top: 40px;
+        }
+        
+        /* Right Panel */
+        .right-panel {
+            flex: 1;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .login-header {
+            margin-bottom: 40px;
+            flex-shrink: 0;
+        }
+        
+        .login-title {
+            font-size: 34px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        
+        .login-subtitle {
+            color: #6b7280;
+            font-size: 16px;
+        }
+        
+        .role-selector {
+            display: flex;
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 8px;
+            margin-bottom: 40px;
+            border: 1px solid #e5e7eb;
+            flex-shrink: 0;
+        }
+        
+        .role-option {
+            flex: 1;
+            text-align: center;
+            padding: 18px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #4b5563;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .role-option i {
+            font-size: 22px;
+            transition: all 0.3s ease;
+        }
+        
+        .role-option.active {
+            background: white;
+            color: #1d4ed8;
+            box-shadow: 0 6px 20px rgba(29, 78, 216, 0.12);
+            transform: translateY(-1px);
+        }
+        
+        .role-option:hover:not(.active) {
+            color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+        }
+        
+        .login-form-container {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 500px;
+        }
+        
+        .login-form-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: translateX(20px);
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .login-form-wrapper.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+        }
+        
+        /* FORM SCROLL AREA - ONLY FOR RESIDENT FORM */
+        .form-content {
+            flex: 1;
+            overflow-y: visible;
+            padding-right: 5px;
+        }
+        
+        #resident-wrapper .form-content {
+            overflow-y: auto;
+            max-height: 380px;
+            padding-right: 10px;
+        }
+        
+        /* Custom scrollbar for resident form only */
+        #resident-wrapper .form-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        #resident-wrapper .form-content::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        
+        #resident-wrapper .form-content::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        
+        #resident-wrapper .form-content::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #374151;
+            font-size: 15px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: #f9fafb;
+            color: #111827;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+            background-color: white;
+        }
+        
+        .select-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 16px;
+            background-color: #f9fafb;
+            color: #374151;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 20px;
+        }
+        
+        .select-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+            background-color: white;
+        }
+        
+        .form-footer {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #f1f5f9;
+            flex-shrink: 0;
+            background: white;
+        }
+        
+        .signin-btn {
+            width: 100%;
+            padding: 17px;
+            background: linear-gradient(to right, #1d4ed8, #3b82f6);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 0.3px;
+        }
+        
+        .signin-btn:hover {
+            background: linear-gradient(to right, #1e40af, #2563eb);
+            box-shadow: 0 8px 25px rgba(29, 78, 216, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .option-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .option-link:hover {
+            color: #1e40af;
+            text-decoration: underline;
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #6b7280;
+            font-size: 15px;
+        }
+        
+        .register-link a {
+            color: #1d4ed8;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+                max-width: 700px;
+                min-height: auto;
+            }
+            
+            .left-panel, .right-panel {
+                padding: 50px 40px;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            
+            .copyright {
+                margin-top: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .container {
+                min-height: auto;
+            }
+            
+            .left-panel, .right-panel {
+                padding: 40px 30px;
+            }
+            
+            .app-info h1 {
+                font-size: 30px;
+            }
+            
+            .login-title {
+                font-size: 28px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .role-selector {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .role-option {
+                flex-direction: row;
+                justify-content: center;
+                gap: 12px;
+                padding: 16px;
+            }
+            
+            .login-options {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            /* On mobile, remove scrollbar from resident form */
+            #resident-wrapper .form-content {
+                overflow-y: visible;
+                max-height: none;
+                padding-right: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .left-panel, .right-panel {
+                padding: 30px 20px;
+            }
+            
+            .logo-text {
+                font-size: 24px;
+            }
+            
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 26px;
+            }
+            
+            .app-info h1 {
+                font-size: 26px;
+            }
+            
+            .login-title {
+                font-size: 24px;
+            }
+            
+            .form-input, .select-input {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Panel with App Info -->
+        <div class="left-panel">
+            <div>
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="logo-text">TechHomes24</div>
+                </div>
+                
+                <div class="app-info">
+                    <h1>Society Management System</h1>
+                    <p class="app-subtitle">
+                        Enterprise-grade security for your society's data and resident information
+                    </p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-lock"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Role-Based Access</h3>
+                            <p>Customized dashboards for admins, residents, and security personnel</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-th-large"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>All-in-One Platform</h3>
+                            <p>Manage visitors, complaints, payments, and announcements in one place</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h3>Secure & Reliable</h3>
+                            <p>End-to-end encryption and backup for all society data</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2025 TechHomes24. All rights reserved.
+            </div>
+        </div>
+        
+        <!-- Right Panel with Login Form -->
+        <div class="right-panel">
+            <div class="login-header">
+                <h2 class="login-title">Welcome Back</h2>
+                <p class="login-subtitle">Sign in to access your dashboard</p>
+            </div>
+            
+            <!-- Role Selector -->
+            <div class="role-selector">
+                <div class="role-option active" data-role="admin">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Admin</span>
+                </div>
+                <div class="role-option" data-role="resident">
+                    <i class="fas fa-home"></i>
+                    <span>Resident</span>
+                </div>
+                <div class="role-option" data-role="security">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Security</span>
+                </div>
+            </div>
+            
+            <!-- Login Forms Container -->
+            <div class="login-form-container">
+                <!-- Admin Login Form - NO SCROLLBAR -->
+                <div class="login-form-wrapper active" id="admin-wrapper">
+                    <div class="form-content">
+                        <form id="admin-form">
+                            <div class="form-group">
+                                <label class="form-label" for="admin-society-id">Society ID</label>
+                                <input type="text" id="admin-society-id" class="form-input" placeholder="Enter Society ID" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="admin-username">Username</label>
+                                <input type="text" id="admin-username" class="form-input" placeholder="Enter username" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="admin-password">Password</label>
+                                <input type="password" id="admin-password" class="form-input" placeholder="Enter password" required>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <button type="submit" form="admin-form" class="signin-btn">Sign In</button>
+                        
+                        <div class="login-options">
+                            <a href="#" class="option-link" id="otp-login">
+                                <i class="fas fa-mobile-alt"></i>
+                                Login with OTP
+                            </a>
+                            <a href="#" class="option-link" id="forgot-password-admin">
+                                <i class="fas fa-key"></i>
+                                Forgot Password?
+                            </a>
+                        </div>
+                        
+                        <div class="register-link">
+                            Don't have an account? <a href="#" id="register-admin">Register as Admin</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Resident Login Form - WITH SCROLLBAR -->
+                <div class="login-form-wrapper" id="resident-wrapper">
+                    <div class="form-content">
+                        <form id="resident-form">
+                            <div class="form-group">
+                                <label class="form-label" for="resident-society-id">Society ID</label>
+                                <input type="text" id="resident-society-id" class="form-input" placeholder="Enter Society ID" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="flat-number">Flat Number</label>
+                                <select id="flat-number" class="select-input" required>
+                                    <option value="" disabled selected>Select flat number</option>
+                                    <option value="101">101 - Ground Floor</option>
+                                    <option value="102">102 - Ground Floor</option>
+                                    <option value="103">103 - Ground Floor</option>
+                                    <option value="104">104 - Ground Floor</option>
+                                    <option value="105">105 - Ground Floor</option>
+                                    <option value="106">106 - Ground Floor</option>
+                                    <option value="201">201 - First Floor</option>
+                                    <option value="202">202 - First Floor</option>
+                                    <option value="203">203 - First Floor</option>
+                                    <option value="204">204 - First Floor</option>
+                                    <option value="205">205 - First Floor</option>
+                                    <option value="206">206 - First Floor</option>
+                                    <option value="301">301 - Second Floor</option>
+                                    <option value="302">302 - Second Floor</option>
+                                    <option value="303">303 - Second Floor</option>
+                                    <option value="304">304 - Second Floor</option>
+                                    <option value="305">305 - Second Floor</option>
+                                    <option value="306">306 - Second Floor</option>
+                                    <option value="401">401 - Third Floor</option>
+                                    <option value="402">402 - Third Floor</option>
+                                    <option value="403">403 - Third Floor</option>
+                                    <option value="404">404 - Third Floor</option>
+                                    <option value="405">405 - Third Floor</option>
+                                    <option value="406">406 - Third Floor</option>
+                                    <option value="501">501 - Fourth Floor</option>
+                                    <option value="502">502 - Fourth Floor</option>
+                                    <option value="503">503 - Fourth Floor</option>
+                                    <option value="504">504 - Fourth Floor</option>
+                                    <option value="505">505 - Fourth Floor</option>
+                                    <option value="506">506 - Fourth Floor</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="resident-username">Username</label>
+                                <input type="text" id="resident-username" class="form-input" placeholder="Enter username" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="resident-password">Password</label>
+                                <input type="password" id="resident-password" class="form-input" placeholder="Enter password" required>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <button type="submit" form="resident-form" class="signin-btn">Sign In</button>
+                        
+                        <div class="login-options">
+                            <a href="#" class="option-link" id="forgot-password-resident">
+                                <i class="fas fa-key"></i>
+                                Forgot Password?
+                            </a>
+                        </div>
+                        
+                        <div class="register-link">
+                            Don't have an account? <a href="#" id="register-resident">Register as Resident</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security Login Form - NO SCROLLBAR -->
+                <div class="login-form-wrapper" id="security-wrapper">
+                    <div class="form-content">
+                        <form id="security-form">
+                            <div class="form-group">
+                                <label class="form-label" for="security-society-id">Society ID</label>
+                                <input type="text" id="security-society-id" class="form-input" placeholder="Enter Society ID" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="security-username">Security Username</label>
+                                <input type="text" id="security-username" class="form-input" placeholder="Enter security username" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="security-password">Password</label>
+                                <input type="password" id="security-password" class="form-input" placeholder="Enter password" required>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <button type="submit" form="security-form" class="signin-btn">Sign In</button>
+                        
+                        <div class="login-options">
+                            <a href="#" class="option-link" id="forgot-password-security">
+                                <i class="fas fa-key"></i>
+                                Forgot Password?
+                            </a>
+                        </div>
+                        
+                        <div class="register-link">
+                            Security accounts are created by administrators.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const roleOptions = document.querySelectorAll('.role-option');
+            const formWrappers = {
+                admin: document.getElementById('admin-wrapper'),
+                resident: document.getElementById('resident-wrapper'),
+                security: document.getElementById('security-wrapper')
+            };
+            
+            let currentRole = 'admin';
+            
+            // Handle role selection with smooth transitions
+            roleOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const role = this.getAttribute('data-role');
+                    
+                    // If already active, do nothing
+                    if (role === currentRole) return;
+                    
+                    // Update active role in selector
+                    roleOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Fade out current form
+                    formWrappers[currentRole].classList.remove('active');
+                    
+                    // Short delay before showing new form
+                    setTimeout(() => {
+                        // Show selected form with fade in
+                        formWrappers[role].classList.add('active');
+                        currentRole = role;
+                        
+                        // If switching to resident form, scroll to top
+                        if (role === 'resident') {
+                            const scrollContainer = formWrappers.resident.querySelector('.form-content');
+                            scrollContainer.scrollTop = 0;
+                        }
+                    }, 200);
+                });
+            });
+            
+            // Handle form submissions
+            const forms = {
+                admin: document.getElementById('admin-form'),
+                resident: document.getElementById('resident-form'),
+                security: document.getElementById('security-form')
+            };
+            
+            Object.entries(forms).forEach(([role, form]) => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Simple validation
+                    let isValid = true;
+                    const inputs = this.querySelectorAll('input[required], select[required]');
+                    
+                    // Reset any previous error states
+                    inputs.forEach(input => {
+                        input.style.borderColor = '#d1d5db';
+                    });
+                    
+                    // Validate each input
+                    inputs.forEach(input => {
+                        if (!input.value.trim()) {
+                            isValid = false;
+                            input.style.borderColor = '#ef4444';
+                            input.focus();
+                            
+                            // Reset border color on input
+                            input.addEventListener('input', function() {
+                                this.style.borderColor = '#d1d5db';
+                            });
+                        }
+                    });
+                    
+                    if (isValid) {
+                        // Show loading state on button
+                        const submitBtn = document.querySelector(`[form="${role}-form"]`);
+                        const originalText = submitBtn.textContent;
+                        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In...';
+                        submitBtn.disabled = true;
+                        
+                        // Simulate API call delay
+                        setTimeout(() => {
+                            // Success message
+                            alert(`Login successful! Welcome, ${role.charAt(0).toUpperCase() + role.slice(1)}.\n\nRedirecting to dashboard...`);
+                            
+                            // Reset button
+                            submitBtn.textContent = originalText;
+                            submitBtn.disabled = false;
+                        }, 1500);
+                    } else {
+                        alert(`Please fill in all required fields for ${role} login.`);
+                    }
+                });
+            });
+            
+            // Forgot password functionality
+            document.querySelectorAll('[id^="forgot-password"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const role = currentRole.charAt(0).toUpperCase() + currentRole.slice(1);
+                    alert(`Password reset instructions will be sent to the registered email for your ${role} account.`);
+                });
+            });
+            
+            // OTP login functionality
+            document.getElementById('otp-login').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert(`OTP will be sent to the registered mobile number for your ${currentRole} account.`);
+            });
+            
+            // Register link functionality
+            document.querySelectorAll('.register-link a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const role = this.textContent.includes('Admin') ? 'Admin' : 'Resident';
+                    alert(`Redirecting to ${role} registration page...`);
+                });
+            });
+            
+            // Add subtle hover effects to form inputs
+            document.querySelectorAll('.form-input, .select-input').forEach(input => {
+                input.addEventListener('mouseenter', function() {
+                    if (!this.matches(':focus')) {
+                        this.style.borderColor = '#9ca3af';
+                    }
+                });
+                
+                input.addEventListener('mouseleave', function() {
+                    if (!this.matches(':focus')) {
+                        this.style.borderColor = '#d1d5db';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
